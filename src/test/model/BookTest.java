@@ -1,5 +1,5 @@
 package model;
 
-class MyModelTest {
+class BookTest {
     // delete or rename this class!
 }
