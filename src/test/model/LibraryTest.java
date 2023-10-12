@@ -34,8 +34,30 @@ class LibraryTest {
         books.add(testBookOne);
         assertEquals(1, books.size());
         assertEquals(0, members.size());
-        assertEquals(testBookOne, testBookOne.getTitle());
+        assertEquals(testBookOne, libraryTest.searchBook("Harry Potter"));
     }
+
+    @Test
+    void testLookMoreThanOneBook() {
+        books.add(testBookOne);
+        books.add(testBookTwo);
+        assertEquals(2, books.size());
+        assertEquals(0, members.size());
+        assertEquals(testBookOne, libraryTest.searchBook("Harry Potter"));
+        assertEquals(testBookTwo, libraryTest.searchBook("Percy Jackson"));
+
+    }
+
+    @Test
+    void testDisplayAvailableBooksOneBook() {
+        books.add(testBookOne);
+        assertEquals(1, books.size());
+        assertEquals(0, members.size());
+        assertEquals(testBookOne, books.get(0));
+
+    }
+    
+
 
 
 
