@@ -10,13 +10,13 @@ public class Member {
     Member member;
     String Name;
     String contactNumber;
-    Boolean validity;
+
 
 
     public Member(String name, String contactNumber, LocalDate validity) {
         this.Name = name;
         this.contactNumber = contactNumber;
-        this.validity = true;
+
     }
 
     public String getName() {
@@ -36,13 +36,7 @@ public class Member {
          number = this.contactNumber;
     }
 
-    public Boolean getValidity() {
-        return this.validity;
-    }
 
-    public void setValidity(Boolean validity) {
-       validity = this.validity;
-    }
 
 
 

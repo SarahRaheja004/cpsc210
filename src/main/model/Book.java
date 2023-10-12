@@ -1,5 +1,6 @@
 package model;
 
+import java.lang.reflect.Member;
 import java.time.*;
 
 public class Book {
@@ -11,16 +12,22 @@ public class Book {
     String author;
     String genre;
     Boolean available;
+    Member borrowedBy;
+
+
+
+    // CONSTRUCTOR
 
     public Book(String title, String author, String genre, Boolean available) {
         this.title = title;
         this.author = author;
         this.genre = genre;
         this.available = true;
-
-
-
+        this.borrowedBy = null;
     }
+
+
+
 
     public String getTitle() {
         return this.title;
@@ -53,6 +60,14 @@ public class Book {
 
     public void setAvailable(Boolean available) {
         available = this.available;
+    }
+
+    public Member getBorrowedBy() {
+        return this.borrowedBy;
+    }
+
+    public void setBorrowedBy(Member borrower) {
+        borrower = this.borrowedBy;
     }
 
 
