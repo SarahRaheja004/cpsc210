@@ -10,9 +10,4 @@ import java.util.Scanner;
 
 public class LibraryApp {
     Scanner scanner = new Scanner(System.in);
-
-
-
-
-
 }
