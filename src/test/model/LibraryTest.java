@@ -135,6 +135,32 @@ class LibraryTest {
 
     }
 
+
+
+    @Test
+    void testReturnBookInvalid() {
+        libraryTest.addBook(testBookOne);
+        libraryTest.addBook(testBookTwo);
+        libraryTest.addMember(testMember1);
+        libraryTest.addMember(testMember2);
+
+        libraryTest.checkoutBook(testMember1, testBookOne);
+
+        // Attempt to return a book that member1 didn't borrow
+        // Redirect console output to check the error message
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outContent));
+
+        libraryTest.returnBook(testMember2, testBookOne);
+
+        // Ensure book is still checked out
+        assertFalse(testBookOne.getAvailable());
+        assertEquals(testMember1, testBookOne.getBorrowedBy());
+
+        String expectedOutput = "There is an error\n";
+        assertEquals(expectedOutput, outContent.toString());
+    }
+
     @Test
     void testDisplayMembersBooks() {
         libraryTest.addBook(testBookOne);
