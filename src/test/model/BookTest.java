@@ -54,8 +54,32 @@ public class BookTest {
 
     }
 
+    @Test
+    void testSetTitle() {
 
+        book1.setTitle("Heroes of Olympus");
+        assertEquals("Heroes of Olympus", book1.getTitle());
+    }
 
+    @Test
+    void testSetAuthor() {
 
+        book1.setAuthor("James Clear");
+        assertEquals("James Clear", book1.getAuthor());
+    }
+
+    @Test
+    void testSetGenre() {
+
+        book1.setGenre("non-fiction");
+        assertEquals("fiction", book1.getGenre());
+    }
+
+    @Test
+    void testSetAvailability() {
+
+        book1.setAvailable(false);
+        assertEquals(false, book1.getAvailable());
+    }
 
 }

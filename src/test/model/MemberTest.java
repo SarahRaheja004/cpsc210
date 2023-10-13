@@ -25,21 +25,39 @@ public class MemberTest {
     }
 
     @Test
-    void testName() {
+    void testGetName() {
         assertEquals("Name1", member1.getName());
         assertEquals("Name2", member2.getName());
     }
 
     @Test
-    void testContact() {
+    void testGetContact() {
         assertEquals("23232323", member1.getNumber());
         assertEquals("89898989", member2.getNumber());
     }
 
     @Test
-    void testValidity() {
+    void testGetValidity() {
         assertEquals(true, member1.getValidity());
         assertEquals(true, member2.getValidity());
+    }
+
+    @Test
+    void testSetName() {
+        member1.setName("Jace");
+        assertEquals("Jace", member1.getName());
+    }
+
+    @Test
+    void testSetContact() {
+        member1.setNumber("66666666");
+        assertEquals("66666666", member1.getNumber());
+    }
+
+    @Test
+    void testSetValidity() {
+        member1.setValidity(false);
+        assertEquals(false, member1.getValidity());
     }
 
 
