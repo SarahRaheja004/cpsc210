@@ -80,7 +80,7 @@ public class LibraryApp {
         System.out.println("Enter the title of the book to be removed:");
         String title = scanner.nextLine();
         Book book = library.searchBook(title);
-        if(book != null) {
+        if (book != null) {
             library.removeBook(book);
             System.out.println("Book removed successfully!");
         } else {
@@ -102,7 +102,7 @@ public class LibraryApp {
         String name = scanner.nextLine();
         // Assuming that you have a method to search a member by name in your Library class
         Member member = library.searchMember(name);
-        if(member != null) {
+        if (member != null) {
             library.removeMember(member);
             System.out.println("Member removed successfully!");
         } else {
@@ -121,7 +121,7 @@ public class LibraryApp {
         String bookTitle = scanner.nextLine();
         Member member = library.searchMember(memberName);
         Book book = library.searchBook(bookTitle);
-        if(member != null && book != null) {
+        if (member != null && book != null) {
             library.checkoutBook(member, book);
         } else {
             System.out.println("Member or Book not found!");
@@ -135,7 +135,7 @@ public class LibraryApp {
         String bookTitle = scanner.nextLine();
         Member member = library.searchMember(memberName);
         Book book = library.searchBook(bookTitle);
-        if(member != null && book != null) {
+        if (member != null && book != null) {
             library.returnBook(member, book);
         } else {
             System.out.println("Member or Book not found!");

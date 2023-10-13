@@ -80,8 +80,6 @@ public class Library {
         }
     }
 
-    // return a book
-
     public void returnBook(Member member, Book book) {
         if (book.getBorrowedBy() == member) {
             book.setAvailable(true);
