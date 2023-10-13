@@ -1,53 +1,145 @@
 package ui;
 
+import model.*;
 
-import model.Book;
-import model.Library;
-
-import java.lang.reflect.Member;
 import java.util.Scanner;
-
+import java.util.ArrayList;
 
 public class LibraryApp {
+    private Library library;
     private Scanner scanner;
 
-    // constructor
     public LibraryApp() {
+        library = new Library(new ArrayList<>(), new ArrayList<>());
         scanner = new Scanner(System.in);
-        userInputs();
-
+        runLibrary();
     }
 
-    public void userInputs() {
+    private void runLibrary() {
+        boolean keepGoing = true;
+        String command;
 
-        String input;
+        while (keepGoing) {
+            displayMenu();
+            command = scanner.nextLine();
 
-        while (true) {
-            System.out.println("Do you want to access the library system? ");
-            input = scanner.next();
-
-            if (input == "n" || input == "N") {
-                break;
+            if (command.equals("q")) {
+                keepGoing = false;
+            } else {
+                processCommand(command);
             }
+        }
 
-            System.out.println("What is the Title of the book? ");
-            String name = scanner.nextLine();
-            scanner.nextLine();
+        System.out.println("Goodbye!");
+    }
 
-            System.out.println("What is the Name of the author? ");
-            String author = scanner.nextLine();
-            scanner.nextLine();
+    private void displayMenu() {
+        System.out.println("\nSelect from:");
+        System.out.println("\tab -> add a book");
+        System.out.println("\trb -> remove a book");
+        System.out.println("\tam -> add a member");
+        System.out.println("\trm -> remove a member");
+        System.out.println("\tdb -> display available books");
+        System.out.println("\tcb -> checkout a book for a member");
+        System.out.println("\trt -> return a book from a member");
+        System.out.println("\tq  -> quit");
+    }
 
-            System.out.println("What is the genre of the book? ");
-            String genre = scanner.nextLine();
-            scanner.nextLine();
-
-            System.out.println("What is the availability of the book? ");
-            Boolean availability = scanner.nextBoolean();
-            scanner.nextLine();
-
-            Book book = new Book(name, author, genre, availability);
-
+    private void processCommand(String command) {
+        if ("ab".equals(command)) {
+            addBook();
+        } else if ("rb".equals(command)) {
+            removeBook();
+        } else if ("am".equals(command)) {
+            addMember();
+        } else if ("rm".equals(command)) {
+            removeMember();
+        } else if ("db".equals(command)) {
+            displayAvailableBooks();
+        } else if ("cb".equals(command)) {
+            checkoutBookForMember();
+        } else if ("rt".equals(command)) {
+            returnBookFromMember();
+        } else {
+            System.out.println("Invalid selection");
         }
     }
+
+    private void addBook() {
+        System.out.println("Enter the title of the book:");
+        String title = scanner.nextLine();
+        System.out.println("Enter the author of the book:");
+        String author = scanner.nextLine();
+        System.out.println("Enter the genre of the book:");
+        String genre = scanner.nextLine();
+        library.addBook(new Book(title, author, genre, true));
+        System.out.println("Book added successfully!");
+    }
+
+    private void removeBook() {
+        System.out.println("Enter the title of the book to be removed:");
+        String title = scanner.nextLine();
+        Book book = library.searchBook(title);
+        if(book != null) {
+            library.removeBook(book);
+            System.out.println("Book removed successfully!");
+        } else {
+            System.out.println("Book not found!");
+        }
+    }
+
+    private void addMember() {
+        System.out.println("Enter the name of the member:");
+        String name = scanner.nextLine();
+        System.out.println("Enter the contact number of the member:");
+        String contact = scanner.nextLine();
+        library.addMember(new Member(name, contact, true));
+        System.out.println("Member added successfully!");
+    }
+
+    private void removeMember() {
+        System.out.println("Enter the name of the member to be removed:");
+        String name = scanner.nextLine();
+        // Assuming that you have a method to search a member by name in your Library class
+        Member member = library.searchMember(name);
+        if(member != null) {
+            library.removeMember(member);
+            System.out.println("Member removed successfully!");
+        } else {
+            System.out.println("Member not found!");
+        }
+    }
+
+    private void displayAvailableBooks() {
+        library.displayAvailableBooks();
+    }
+
+    private void checkoutBookForMember() {
+        System.out.println("Enter the name of the member:");
+        String memberName = scanner.nextLine();
+        System.out.println("Enter the title of the book:");
+        String bookTitle = scanner.nextLine();
+        Member member = library.searchMember(memberName);
+        Book book = library.searchBook(bookTitle);
+        if(member != null && book != null) {
+            library.checkoutBook(member, book);
+        } else {
+            System.out.println("Member or Book not found!");
+        }
+    }
+
+    private void returnBookFromMember() {
+        System.out.println("Enter the name of the member:");
+        String memberName = scanner.nextLine();
+        System.out.println("Enter the title of the book:");
+        String bookTitle = scanner.nextLine();
+        Member member = library.searchMember(memberName);
+        Book book = library.searchBook(bookTitle);
+        if(member != null && book != null) {
+            library.returnBook(member, book);
+        } else {
+            System.out.println("Member or Book not found!");
+        }
+    }
+
 }

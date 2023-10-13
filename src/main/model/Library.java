@@ -93,6 +93,15 @@ public class Library {
 
     }
 
+    public Member searchMember(String name) {
+        for (Member member : members) {
+            if (member.getName().equalsIgnoreCase(name)) {
+                return member;
+            }
+        }
+        return null;
+    }
+
 
 
 }
