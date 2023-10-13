@@ -153,6 +153,21 @@ class LibraryTest {
         String expectedOutput = "HelloMember1Books on loan: \nBook1\nBook2\n";
         assertEquals(expectedOutput, outContent.toString());
     }
+
+    @Test
+    void testSearchMember() {
+        members.add(testMember1);
+        members.add(testMember2);
+
+        Member foundMember1 = libraryTest.searchMember("Member1");
+        Member foundMember2 = libraryTest.searchMember("Member2");
+        Member notFoundMember = libraryTest.searchMember("NonExistentMember");
+
+        assertEquals(testMember1, foundMember1);
+        assertEquals(testMember1, foundMember2);
+        assertNull(notFoundMember);
+    }
+
 }
 
 
