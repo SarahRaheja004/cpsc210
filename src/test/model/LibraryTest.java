@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.io.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 //
 //class LibraryTest {
@@ -18,18 +18,15 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 //    private Library libraryTest;
 //    private List<Book> books;
 //    private List<Member> members;
-//    private Book testBookOne;
-//    private Book testBookTwo;
-//    private Member testMember1;
-//    private Member testMember2;
+
+//
 //
 //    @BeforeEach
 //    void runBefore() {
 //        libraryTest = new Library(null, null);
 //        testBookOne = new Book("Harry Potter", "JK Rowling", "fantasy", true);
 //        testBookTwo = new Book("Percy Jackson", "Rick Riordan", "action", true);
-//        testMember1 = new Member("Member1", "45454545", true);
-//        testMember2 = new Member("Member2", "23232323", true);
+//
 //
 //    }
 //
@@ -106,12 +103,22 @@ class LibraryTest {
     private Library libraryTest;
     private List<Book> books;
     private List<Member> members;
+    private Book testBookOne;
+    private Book testBookTwo;
+    private Member testMember1;
+    private Member testMember2;
 
     @BeforeEach
     void runBefore() {
         books = new ArrayList<>();
         members = new ArrayList<>();
         libraryTest = new Library(books, members);
+        testBookOne= new Book("Harry Potter", "JK Rowling", "fantasy", true);
+       testBookTwo = new Book("Percy Jackson", "Rick Riordan", "action", true);
+        testMember1 = new Member("Member1", "45454545", true);
+        testMember2 = new Member("Member2", "23232323", true);
+
+
     }
 
     @Test
@@ -157,4 +164,49 @@ class LibraryTest {
         String expectedOutput = "Available Books:\nHarry Potter,JK Rowling\n";
         assertEquals(expectedOutput, outContent.toString());
     }
+
+    @Test
+    void testRemoveBook() {
+        libraryTest.addBook(testBookOne);
+        libraryTest.addBook(testBookTwo);
+
+        libraryTest.removeBook(testBookOne);
+        assertNull(libraryTest.searchBook("Harry Potter"));
+        assertNotNull(libraryTest.searchBook("Percy Jackson"));
+
+        libraryTest.removeBook(testBookTwo);
+        assertNull(libraryTest.searchBook("Percy Jackson"));
+    }
+
+    @Test
+    void testCheckoutAndReturnBook() {
+        libraryTest.addBook(testBookOne);
+        libraryTest.addMember(testMember1);
+
+        libraryTest.checkoutBook(testMember1, testBookOne);
+
+        assertFalse(testBookOne.getAvailable());
+        assertEquals(testMember1, testBookOne.getBorrowedBy());
+
+        libraryTest.returnBook(testMember1, testBookOne);
+
+        assertTrue(testBookOne.getAvailable());
+        assertNull(testBookOne.getBorrowedBy());
+    }
+
+    @Test
+    void testAddAndRemoveMember() {
+        libraryTest.addMember(testMember1);
+        libraryTest.addMember(testMember2);
+
+        assertTrue(members.contains(testMember1));
+        assertTrue(members.contains(testMember2));
+
+        libraryTest.removeMember(testMember1);
+        assertFalse(members.contains(testMember1));
+
+        libraryTest.removeMember(testMember2);
+        assertFalse(members.contains(testMember2));
+    }
 }
+
