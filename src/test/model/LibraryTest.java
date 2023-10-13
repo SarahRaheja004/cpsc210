@@ -208,5 +208,38 @@ class LibraryTest {
         libraryTest.removeMember(testMember2);
         assertFalse(members.contains(testMember2));
     }
+
+
+    @Test
+    void testReturnBook() {
+        libraryTest.addBook(testBookOne);
+        libraryTest.addMember(testMember1);
+        libraryTest.checkoutBook(testMember1, testBookOne);
+
+        libraryTest.returnBook(testMember1, testBookOne);
+
+        assertTrue(testBookOne.getAvailable());
+        assertNull(testBookOne.getBorrowedBy());
+    }
+
+    @Test
+    void testDisplayMembersBooks() {
+        libraryTest.addBook(testBookOne);
+        libraryTest.addBook(testBookOne);
+        libraryTest.addMember(testMember1);
+
+        libraryTest.checkoutBook(testMember1, testBookOne);
+        libraryTest.checkoutBook(testMember2, testBookTwo);
+
+        // Redirect console output to check the displayed books
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outContent));
+
+        libraryTest.displayMembersBooks(testMember1);
+
+        String expectedOutput = "HelloMember1Books on loan: \nBook1\nBook2\n";
+        assertEquals(expectedOutput, outContent.toString());
+    }
 }
+
 
