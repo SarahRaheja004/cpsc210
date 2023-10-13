@@ -8,13 +8,17 @@ public class Library {
     private List<Book> books;
     private List<Member> members;
 
-    // constructor
+    // EFFECTS: creates a library with a list of books and a
+    //          list of books
     public Library(List<Book> books, List<Member> members) {
         this.books = books;
         this.members = members;
     }
 
-    // search for a book with the title
+    // REQUIRES: title is not equal to null
+    // EFFECTS : looks for a book with the given title, if found
+    //           returns book otherwise returns null
+
     public Book searchBook(String title) {
 
         for (Book book : books) {
@@ -26,7 +30,7 @@ public class Library {
 
     }
 
-    // returns the books available in the library
+  // EFFECTS : displays the books available in the library
     public void displayAvailableBooks() {
 
         System.out.println("Available Books:");
@@ -38,27 +42,35 @@ public class Library {
 
     }
 
-    // adding a new book to the library
+    // REQUIRES : number of books > 1
+    // MODIFIES : this
+    // EFFECTS : adds the given book to the list of books
     public void addBook(Book book) {
         books.add(book);
     }
 
-    // removing a book from the library
+    // REQUIRES: list of books is not empty
+    // MODIFIES : this
+    // EFFECTS: removes the book from the list of books
     public void removeBook(Book book) {
         books.remove(book);
     }
 
-    // adding members to the system
+
+    // MODIFIES: this
+    // EFFECTS: adds the given member to the list of members
     public void addMember(Member member) {
         members.add(member);
     }
 
-    // removing member from the system
+    // MODIFIES: this
+    // EFFECTS: removes the given member from the list of members
     public void removeMember(Member member) {
         members.remove(member);
     }
 
-    // show books borrowed by the Member
+
+    // EFFECTS: displays the books borrowed by the member
     public void displayMembersBooks(Member member) {
         System.out.println("Hello" + member.getName() + "Books on loan: ");
         for (Book book : books) {
@@ -69,7 +81,7 @@ public class Library {
 
     }
 
-    // checkout the borrowed book
+   // EFFECTS: checks out the book for member if available
     public void checkoutBook(Member member, Book book) {
         if (!book.getAvailable()) {
             System.out.println("Sorry, " + book.getTitle() + "is not available right now.");

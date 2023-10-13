@@ -3,8 +3,8 @@ package model;
 import java.time.*;
 
 public class Book {
-    // creates a book with a given title
-    // borrowed date and return date
+    // creates a book with a given title, author,
+    // genre and availability
 
     Book book;
     String title;
@@ -13,7 +13,9 @@ public class Book {
     Boolean available;
     Member borrowedBy;
 
-    // CONSTRUCTOR
+
+    // EFFECTS : creates a book with a given title, author name, genre and
+    //           availability
 
     public Book(String title, String author, String genre, Boolean available) {
         this.title = title;
