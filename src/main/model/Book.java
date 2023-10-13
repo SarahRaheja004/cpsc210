@@ -14,8 +14,6 @@ public class Book {
     Boolean available;
     Member borrowedBy;
 
-
-
     // CONSTRUCTOR
 
     public Book(String title, String author, String genre, Boolean available) {
@@ -25,9 +23,6 @@ public class Book {
         this.available = true;
         this.borrowedBy = null;
     }
-
-
-
 
     public String getTitle() {
         return this.title;

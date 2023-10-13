@@ -1,0 +1,46 @@
+package model;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+public class MemberTest {
+
+    private Member member1;
+    private Member member2;
+
+
+    @BeforeEach
+    void runBefore() {
+        member1 = new Member("Name1", "23232323", true);
+        member2 = new Member("Name2", "89898989", true);
+    }
+
+    @Test
+    void testConstructor() {
+        assertEquals("Name1", member1.getName());
+        assertEquals("23232323", member1.getNumber());
+        assertEquals(true, member1.getValidity());
+    }
+
+    @Test
+    void testName() {
+        assertEquals("Name1", member1.getName());
+        assertEquals("Name2", member2.getName());
+    }
+
+    @Test
+    void testContact() {
+        assertEquals("23232323", member1.getNumber());
+        assertEquals("89898989", member2.getNumber());
+    }
+
+    @Test
+    void testValidity() {
+        assertEquals(true, member1.getValidity());
+        assertEquals(true, member2.getValidity());
+    }
+
+
+}

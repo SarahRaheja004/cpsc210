@@ -13,16 +13,11 @@ public class Library {
     private List<Book> books;
     private List<Member> members;
 
-
-
-
     // constructor
     public Library(List<Book> books, List<Member> members) {
         this.books = books;
         this.members = members;
-
     }
-
 
     // search for a book with the title
     public Book searchBook(String title) {
