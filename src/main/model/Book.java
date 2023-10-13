@@ -56,7 +56,7 @@ public class Book {
 
     public void setAvailable(Boolean available) {
 
-         this.available = available;
+        this.available = available;
     }
 
     public Member getBorrowedBy() {
