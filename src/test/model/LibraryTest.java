@@ -75,7 +75,8 @@ class LibraryTest {
 
         libraryTest.displayAvailableBooks();
 
-        String expectedOutput = "Available Books:\nHarry Potter,JK Rowling\n";
+        String expectedOutput = "Available Books:\nHarry Potter,JK Rowling\nPercy Jackson," +
+                "Rick Riordan";
         assertEquals(expectedOutput, outContent.toString());
     }
 
@@ -157,7 +158,7 @@ class LibraryTest {
         assertFalse(testBookOne.getAvailable());
         assertEquals(testMember1, testBookOne.getBorrowedBy());
 
-        String expectedOutput = "There is an error\n";
+        String expectedOutput = "There is an error\n ";
         assertEquals(expectedOutput, outContent.toString());
     }
 
@@ -190,7 +191,7 @@ class LibraryTest {
         Member notFoundMember = libraryTest.searchMember("NonExistentMember");
 
         assertEquals(testMember1, foundMember1);
-        assertEquals(testMember1, foundMember2);
+        assertEquals(testMember2, foundMember2);
         assertNull(notFoundMember);
     }
 

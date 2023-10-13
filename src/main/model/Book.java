@@ -1,10 +1,10 @@
 package model;
 
-import java.time.*;
+// represents a book with a given title, author,
+// genre and availability
 
 public class Book {
-    // creates a book with a given title, author,
-    // genre and availability
+
 
     Book book;
     String title;
@@ -14,7 +14,7 @@ public class Book {
     Member borrowedBy;
 
 
-    // EFFECTS : creates a book with a given title, author name, genre and
+    // EFFECTS : constructs a book with a given title, author name, genre and
     //           availability
 
     public Book(String title, String author, String genre, Boolean available) {
@@ -30,7 +30,7 @@ public class Book {
     }
 
     public void setTitle(String title) {
-        title = this.title;
+        this.title = title;
     }
 
 
@@ -39,7 +39,7 @@ public class Book {
     }
 
     public void setAuthor(String author) {
-        author = this.author;
+        this.author = author;
     }
 
     public String getGenre() {
@@ -47,7 +47,7 @@ public class Book {
     }
 
     public void setGenre(String genre) {
-        genre = this.genre;
+        this.genre = genre;
     }
 
     public Boolean getAvailable() {
@@ -55,7 +55,8 @@ public class Book {
     }
 
     public void setAvailable(Boolean available) {
-        available = this.available;
+
+         this.available = available;
     }
 
     public Member getBorrowedBy() {
@@ -63,7 +64,7 @@ public class Book {
     }
 
     public void setBorrowedBy(Member borrower) {
-        borrower = this.borrowedBy;
+        this.borrowedBy = borrower;
     }
 
 

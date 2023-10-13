@@ -26,6 +26,7 @@ class MemberTest {
 
     @Test
     void testSetName() {
+
         member1.setName("Jace");
         assertEquals("Jace", member1.getName());
     }

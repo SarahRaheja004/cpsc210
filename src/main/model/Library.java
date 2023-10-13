@@ -15,9 +15,9 @@ public class Library {
         this.members = members;
     }
 
-    // REQUIRES: title is not equal to null
-    // EFFECTS : looks for a book with the given title, if found
-    //           returns book otherwise returns null
+
+    // EFFECTS: Searches for a book with the specified title.
+    // If found, it returns the book; otherwise, it returns null.
 
     public Book searchBook(String title) {
 
@@ -26,11 +26,11 @@ public class Library {
                 return book;
             }
         }
-        return null; // Book not found
+        return null;
 
     }
 
-  // EFFECTS : displays the books available in the library
+  // EFFECTS: Prints the list of available books with their titles and authors.
     public void displayAvailableBooks() {
 
         System.out.println("Available Books:");
@@ -42,35 +42,35 @@ public class Library {
 
     }
 
-    // REQUIRES : number of books > 1
-    // MODIFIES : this
+
+    // MODIFIES : this.books
     // EFFECTS : adds the given book to the list of books
     public void addBook(Book book) {
         books.add(book);
     }
 
-    // REQUIRES: list of books is not empty
-    // MODIFIES : this
+
+    // MODIFIES : this.books
     // EFFECTS: removes the book from the list of books
     public void removeBook(Book book) {
         books.remove(book);
     }
 
 
-    // MODIFIES: this
+    // MODIFIES: this.members
     // EFFECTS: adds the given member to the list of members
     public void addMember(Member member) {
         members.add(member);
     }
 
-    // MODIFIES: this
+    // MODIFIES: this.members
     // EFFECTS: removes the given member from the list of members
     public void removeMember(Member member) {
         members.remove(member);
     }
 
 
-    // EFFECTS: displays the books borrowed by the member
+    // EFFECTS: prints the books borrowed by the member
     public void displayMembersBooks(Member member) {
         System.out.println("Hello" + member.getName() + "Books on loan: ");
         for (Book book : books) {
@@ -81,7 +81,9 @@ public class Library {
 
     }
 
-   // EFFECTS: checks out the book for member if available
+    // MODIFIES: this.books
+    // EFFECTS: Allows a member to borrow the specified book if it's available,
+    //         assigns it as borrowed, and assigns the book to the member.
     public void checkoutBook(Member member, Book book) {
         if (!book.getAvailable()) {
             System.out.println("Sorry, " + book.getTitle() + "is not available right now.");
@@ -92,6 +94,10 @@ public class Library {
         }
     }
 
+
+    // MODIFIES: this.books
+    // EFFECTS: Processes the return of a book by a member,
+    // marks it as available
     public void returnBook(Member member, Book book) {
         if (book.getBorrowedBy() == member) {
             book.setAvailable(true);
@@ -102,6 +108,9 @@ public class Library {
         }
 
     }
+
+    // REQUIRES : member must be present in the list of members
+    // EFFECTS: searches for the member in list of members. If found, returns the member.
 
     public Member searchMember(String name) {
         for (Member member : members) {

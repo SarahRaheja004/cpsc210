@@ -1,13 +1,16 @@
 package model;
 
+// creates a member with a name, contact number
+// and the status of validity of membership
 public class Member {
-    // creates a class with all the details
-    // of a library member
+
 
     Member member;
     String name;
     String contactNumber;
     Boolean validity;
+
+    // EFFECTS: constructs a member with a name, contactNum
 
     public Member(String name, String contactNumber, Boolean validity) {
         this.name = name;
@@ -21,7 +24,7 @@ public class Member {
     }
 
     public void setName(String name) {
-        name = this.name;
+        this.name = name;
     }
 
     public String getNumber() {
@@ -29,7 +32,7 @@ public class Member {
     }
 
     public void setNumber(String contactNumber) {
-        contactNumber = this.contactNumber;
+        this.contactNumber = contactNumber;
     }
 
     public Boolean getValidity() {
@@ -37,6 +40,6 @@ public class Member {
     }
 
     public void setValidity(Boolean validity) {
-        validity = this.validity;
+        this.validity = validity;
     }
 }
