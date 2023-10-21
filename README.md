@@ -19,3 +19,9 @@ I am particularly excited about this project as I am an avid reader and often bo
 - As a user, I want to be able to see how many times a certain book is borrowed
 To find out about the most popular books
 - As a user, I want to be able to see the issue and return date of the books borrowed to calculate any fines if applicable
+
+phase 2:
+- As a user, when I start the application, I want to be
+able to load my library state 
+- As a user, when I quit the application, I want to be reminded to save my
+current library state(addition or removal of new books and members)
