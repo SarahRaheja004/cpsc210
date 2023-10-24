@@ -64,7 +64,7 @@ public class JsonReader {
         String author = jsonObject.getString("author");
         String genre = jsonObject.getString("genre");
         boolean available = jsonObject.getBoolean("available");
-        // Assuming that "borrowedBy" is represented as a member's name (you may need to adapt this based on your data structure)
+
         String borrowedByName = jsonObject.optString("borrowedBy", null);
 
         Book book = new Book(title, author, genre, available);
