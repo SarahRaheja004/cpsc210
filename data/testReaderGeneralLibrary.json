@@ -1,0 +1,31 @@
+{
+  "books": [
+    {
+      "title": "Think and get Rich",
+      "author": "Napolean Hill",
+      "genre": "Non-fiction",
+      "available": false,
+      "borrowedBy": null
+    },
+    {
+      "title": "Great Expectations",
+      "author": "Charles Dickens",
+      "genre": "Fiction",
+      "available": true,
+      "borrowedBy": null
+    }
+  ],
+  "members": [
+    {
+      "name": "Member 1",
+      "contactNumber": "123-456-7891",
+      "validity": true
+    },
+    {
+      "name": "Member 2",
+      "contactNumber": "987-675-2323",
+      "validity": true
+    }
+  ],
+  "name" : "My library"
+}

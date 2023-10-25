@@ -1,8 +1,11 @@
 package model;
 
+import org.json.JSONObject;
+import persistence.Writable;
+
 // creates a member with a name, contact number
 // and the status of validity of membership
-public class Member {
+public class Member implements Writable {
 
 
     Member member;
@@ -41,5 +44,16 @@ public class Member {
 
     public void setValidity(Boolean validity) {
         this.validity = validity;
+    }
+
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("name", name);
+        jsonObject.put("contactNumber", contactNumber);
+        jsonObject.put("validity", validity);
+
+        return jsonObject;
     }
 }

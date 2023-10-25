@@ -1,0 +1,31 @@
+{
+  "books": [
+    {
+      "title": "Harry Potter",
+      "author": "JK Rowling",
+      "genre": "Fantasy",
+      "available": true,
+      "borrowedBy": null
+    },
+    {
+      "title": "Mortal Instruments",
+      "author": "Cassandra Clare",
+      "genre": "Fantasy",
+      "available": false,
+      "borrowedBy": null
+    }
+  ],
+  "members": [
+    {
+      "name": "Jace Herondale",
+      "contactNumber": "123-456-7891",
+      "validity": true
+    },
+    {
+      "name": "Alex Lightwood",
+      "contactNumber": "987-675-2323",
+      "validity": true
+    }
+  ],
+  "name" : "My library"
+}

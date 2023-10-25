@@ -196,6 +196,16 @@ class LibraryTest {
         assertNull(notFoundMember);
     }
 
+    @Test
+    void testGetBooks() {
+        libraryTest.addBook(testBookOne);
+        libraryTest.addBook(testBookTwo);
+        assertEquals(2, libraryTest.getBooks().size());
+
+    }
+
+
+
 }
 
 

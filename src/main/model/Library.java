@@ -1,8 +1,12 @@
 package model;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+import persistence.Writable;
+
 import java.util.List;
 
-public class Library {
+public class Library implements Writable {
 
     Book book;
     private List<Book> books;
@@ -127,6 +131,30 @@ public class Library {
 
     public List<Member> getMembers() {
         return this.members;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("books", booksToJson(books));
+        jsonObject.put("members", membersToJson(members));
+        return jsonObject;
+    }
+
+    private JSONArray booksToJson(List<Book> books) {
+        JSONArray jsonArray = new JSONArray();
+        for (Book book : books) {
+            jsonArray.put(book.toJson());
+        }
+        return jsonArray;
+    }
+
+    private JSONArray membersToJson(List<Member> members) {
+        JSONArray jsonArray = new JSONArray();
+        for (Member member : members) {
+            jsonArray.put(member.toJson());
+        }
+        return jsonArray;
     }
 
 

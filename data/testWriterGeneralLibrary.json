@@ -1,0 +1,31 @@
+{
+  "books": [
+    {
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "genre": "Fiction",
+      "available": true,
+      "borrowedBy": null
+    },
+    {
+      "title": "Dorian Grey",
+      "author": "Oscar Wilde",
+      "genre": "Fiction",
+      "available": true,
+      "borrowedBy": null
+    }
+  ],
+  "members": [
+    {
+      "name": "Mia",
+      "contactNumber": "123-456-7891",
+      "validity": true
+    },
+    {
+      "name": "Isabelle",
+      "contactNumber": "987-675-2323",
+      "validity": true
+    }
+  ],
+  "name" : "My library"
+}

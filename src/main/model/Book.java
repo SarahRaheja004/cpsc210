@@ -3,7 +3,10 @@ package model;
 // represents a book with a given title, author,
 // genre and availability
 
-public class Book {
+import org.json.JSONObject;
+import persistence.Writable;
+
+public class Book implements Writable {
 
 
     Book book;
@@ -68,7 +71,21 @@ public class Book {
     }
 
 
+    // Implement the toJson method as required by the Writable interface
+    @Override
+    public JSONObject toJson() {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("title", title);
+        jsonObject.put("author", author);
+        jsonObject.put("genre", genre);
+        jsonObject.put("available", available);
 
+        if (borrowedBy != null) {
+            jsonObject.put("borrowedBy", borrowedBy.getName()); // Assuming name is used for identification
+        }
+
+        return jsonObject;
+    }
 
 
 
