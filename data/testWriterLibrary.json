@@ -1,0 +1,17 @@
+{
+    "books": [
+        {
+            "author": "Author 1",
+            "genre": "Genre 1",
+            "available": true,
+            "title": "Book 1"
+        },
+        {
+            "author": "Author 2",
+            "genre": "Genre 2",
+            "available": true,
+            "title": "Book 2"
+        }
+    ],
+    "members": []
+}
