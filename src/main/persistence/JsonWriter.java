@@ -17,6 +17,7 @@ public class JsonWriter {
 
     // EFFECTS: constructs a writer to write to the specified destination file
     public JsonWriter(String destination) {
+
         this.destination = destination;
     }
 
@@ -29,8 +30,8 @@ public class JsonWriter {
     // MODIFIES: this
     // EFFECTS: writes JSON representation of the library to the file
     public void write(Library library) {
-        JSONObject jsonLibrary = libraryToJson(library);
-        saveToFile(jsonLibrary.toString(TAB));
+        JSONObject json = library.toJson();
+        saveToFile(json.toString(TAB));
     }
 
     // MODIFIES: this
@@ -45,51 +46,9 @@ public class JsonWriter {
         writer.print(json);
     }
 
-    // EFFECTS: converts a Library object to a JSON representation
-    private JSONObject libraryToJson(Library library) {
-        JSONObject jsonLibrary = new JSONObject();
-        jsonLibrary.put("books", booksToJson(library.getBooks()));
-        jsonLibrary.put("members", membersToJson(library.getMembers()));
-        return jsonLibrary;
-    }
 
-    // EFFECTS: converts a list of books to a JSON array
-    private JSONArray booksToJson(List<Book> books) {
-        JSONArray jsonArray = new JSONArray();
-        for (Book book : books) {
-            jsonArray.put(bookToJson(book));
-        }
-        return jsonArray;
-    }
 
-    // EFFECTS: converts a book to a JSON object
-    private JSONObject bookToJson(Book book) {
-        JSONObject jsonObject = new JSONObject();
-        jsonObject.put("title", book.getTitle());
-        jsonObject.put("author", book.getAuthor());
-        jsonObject.put("genre", book.getGenre());
-        jsonObject.put("available", book.getAvailable());
-        if (book.getBorrowedBy() != null) {
-            jsonObject.put("borrowedBy", book.getBorrowedBy().getName()); // Assuming name is used for identification
-        }
-        return jsonObject;
-    }
 
-    // EFFECTS: converts a list of members to a JSON array
-    private JSONArray membersToJson(List<Member> members) {
-        JSONArray jsonArray = new JSONArray();
-        for (Member member : members) {
-            jsonArray.put(memberToJson(member));
-        }
-        return jsonArray;
-    }
 
-    // EFFECTS: converts a member to a JSON object
-    private JSONObject memberToJson(Member member) {
-        JSONObject jsonObject = new JSONObject();
-        jsonObject.put("name", member.getName());
-        jsonObject.put("contactNumber", member.getNumber());
-        jsonObject.put("validity", member.getValidity());
-        return jsonObject;
-    }
+
 }

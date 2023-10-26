@@ -27,6 +27,37 @@ public class JsonWriterTest {
     }
 
     @Test
+    void testWriterInvalidFile() {
+        try {
+            // Attempt to open a file with an invalid name
+            JsonWriter writer = new JsonWriter("./data/my\0illegal:fileName.json");
+            writer.open();
+            fail("IOException was expected");
+        } catch (IOException e) {
+            // Expected exception, test passes
+        }
+    }
+
+    @Test
+    void testWriterEmptyLibrary() {
+        try {
+            // Write an empty library to a JSON file
+            writer.open();
+            writer.write(testLibrary);
+            writer.close();
+
+            // Read the library from the JSON file
+            Library readLibrary = reader.read();
+
+            // Verify that the read library is empty
+            assertEquals(0, readLibrary.getBooks().size());
+            assertEquals(0, readLibrary.getMembers().size());
+        } catch (IOException e) {
+            fail("Exception should not have been thrown");
+        }
+    }
+
+    @Test
     void testWriterGeneralLibrary() {
         try {
             // Add test data to the library
@@ -62,3 +93,4 @@ public class JsonWriterTest {
         }
     }
 }
+
