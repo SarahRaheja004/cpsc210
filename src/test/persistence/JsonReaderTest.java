@@ -4,20 +4,26 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.fail;
-
 import model.Library;
 import model.Book;
 import model.Member;
 import persistence.JsonReader;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 public class JsonReaderTest {
     private JsonReader reader;
+    private Member member1;
+    private Member member2;
+    private Library library;
 
     @BeforeEach
     void runBefore() {
+
         reader = new JsonReader("./data/testReaderGeneralLibrary.json");
+        member1 = new Member("Clary", "123-667-8898", true);
+        member2 = new Member("Emma", "445-887-9834", true);
+        library = new Library(null, null);
     }
 
     @Test
@@ -64,6 +70,10 @@ public class JsonReaderTest {
             fail("Couldn't read from file");
         }
     }
+
+
+
+
 }
 
 
