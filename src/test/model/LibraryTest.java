@@ -111,6 +111,20 @@ class LibraryTest {
     }
 
     @Test
+    void testValidCheckout() {
+        // Member 1 checks out Book 1
+        libraryTest.checkoutBook(testMember1, testBookOne);
+        assertFalse(testBookOne.getAvailable());
+        assertEquals(testMember1, testBookOne.getBorrowedBy());
+    }
+
+
+
+
+
+
+
+    @Test
     void testAddAndRemoveMember() {
         libraryTest.addMember(testMember1);
         libraryTest.addMember(testMember2);
