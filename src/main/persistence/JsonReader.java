@@ -44,6 +44,7 @@ public class JsonReader {
     }
 
     private Library parseLibrary(JSONObject jsonObject) {
+
         Library library = new Library(null, null);
         addBooks(library, jsonObject);
         addMembers(library, jsonObject);
@@ -54,7 +55,7 @@ public class JsonReader {
         JSONArray jsonArray = jsonObject.getJSONArray("books");
         for (Object json : jsonArray) {
             JSONObject nextBook = (JSONObject) json;
-            addBooks(library, nextBook);
+            addBook(library, nextBook);
 
         }
     }
@@ -74,7 +75,7 @@ public class JsonReader {
         JSONArray jsonArray = jsonObject.getJSONArray("members");
         for (Object json : jsonArray) {
             JSONObject nextMember = (JSONObject) json;
-            addBooks(library, nextMember);
+            addMember(library, nextMember);
 
         }
     }
@@ -87,12 +88,6 @@ public class JsonReader {
         library.addMember(member);
 
     }
-
-
-
-
-
-
 }
 
 
