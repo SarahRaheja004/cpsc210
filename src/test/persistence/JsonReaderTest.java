@@ -85,9 +85,8 @@ import static org.junit.jupiter.api.Assertions.fail;
 import model.Member;
 import model.Book;
 import model.Library;
-import org.json.*;
-import static org.junit.jupiter.api.Assertions.fail;
 
+// Citation: referred to JsonReaderTest in JsonSerialization
 public class JsonReaderTest extends JsonTest{
 
 

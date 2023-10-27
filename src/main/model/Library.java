@@ -133,6 +133,7 @@ public class Library implements Writable {
         return this.members;
     }
 
+    // referred to the sample application provided
     @Override
     public JSONObject toJson() {
         JSONObject jsonObject = new JSONObject();

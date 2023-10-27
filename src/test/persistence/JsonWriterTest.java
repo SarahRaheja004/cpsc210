@@ -4,22 +4,16 @@ package persistence;
 import model.Book;
 import model.Library;
 import model.Member;
-import org.json.JSONArray;
-import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
-public class JsonWriterTest {
+// refers to JsonWriterTest in JsonSerializationDemo
+public class JsonWriterTest extends JsonTest{
     private JsonWriter writer;
     private JsonReader reader;
     private Library testLibrary;
@@ -80,101 +74,27 @@ public class JsonWriterTest {
             // pass
         }
     }
+
+
+    @Test
+    void testWriterEmptyLibrary() {
+        try {
+            Library emptyLibrary = new Library(new ArrayList<>(), new ArrayList<>());
+
+            JsonWriter writer = new JsonWriter("./data/testWriterEmptyLibrary.json");
+            writer.open();
+            writer.write(emptyLibrary);
+            writer.close();
+
+            JsonReader reader = new JsonReader("./data/testWriterEmptyLibrary.json");
+            emptyLibrary = reader.read();
+
+            // Assert that the emptyLibrary has been correctly written and read back
+            assertEquals(0, emptyLibrary.getBooks().size());
+            assertEquals(0, emptyLibrary.getMembers().size());
+        } catch (IOException e) {
+            fail("Exception should not have been thrown");
+        }
+    }
 }
 
-//package persistence;
-//
-//import model.Book;
-//import model.Library;
-//import org.junit.jupiter.api.BeforeEach;
-//import org.junit.jupiter.api.Test;
-//
-//import java.io.File;
-//import java.io.IOException;
-//import java.util.ArrayList;
-//import java.util.List;
-//
-//import static org.junit.jupiter.api.Assertions.assertEquals;
-//import static org.junit.jupiter.api.Assertions.fail;
-//
-//public class JsonWriterTest {
-//    private JsonWriter writer;
-//    private JsonReader reader;
-//    private Library testLibrary;
-//    private static final String TEST_JSON_FILE = "./data/testWriterLibrary.json";
-//
-//    @BeforeEach
-//    void runBefore() {
-//        writer = new JsonWriter(TEST_JSON_FILE);
-//        reader = new JsonReader(TEST_JSON_FILE);
-//        testLibrary = new Library(new ArrayList<>(), new ArrayList<>());
-//    }
-//
-//    @Test
-//    void testWriterInvalidFile() {
-//        try {
-//            // Attempt to open a file with an invalid name
-//            JsonWriter writer = new JsonWriter("./data/my\0illegal:fileName.json");
-//            writer.open();
-//            fail("IOException was expected");
-//        } catch (IOException e) {
-//            // Expected exception, test passes
-//        }
-//    }
-//
-//    @Test
-//    void testWriterEmptyLibrary() {
-//        try {
-//            // Write an empty library to a JSON file
-//            writer.open();
-//            writer.write(testLibrary);
-//            writer.close();
-//
-//            // Read the library from the JSON file
-//            Library readLibrary = reader.read();
-//
-//            // Verify that the read library is empty
-//            assertEquals(0, readLibrary.getBooks().size());
-//            assertEquals(0, readLibrary.getMembers().size());
-//        } catch (IOException e) {
-//            fail("Exception should not have been thrown");
-//        }
-//    }
-//
-//    @Test
-//    void testWriterGeneralLibrary() {
-//        try {
-//            // Add test data to the library
-//            Book book1 = new Book("Book 1", "Author 1", "Genre 1", true);
-//            Book book2 = new Book("Book 2", "Author 2", "Genre 2", true);
-//            testLibrary.addBook(book1);
-//            testLibrary.addBook(book2);
-//
-//            // Write the library to a JSON file
-//            writer.open();
-//            writer.write(testLibrary);
-//            writer.close();
-//
-//            // Read the library from the JSON file
-//            Library readLibrary = reader.read();
-//
-//            // Verify that the read library matches the original testLibrary
-//            List<Book> books = readLibrary.getBooks();
-//            assertEquals(2, books.size());
-//
-//            // You can add more specific assertions to check the properties of books
-//            assertEquals("Book 1", books.get(0).getTitle());
-//            assertEquals("Author 1", books.get(0).getAuthor());
-//            assertEquals("Genre 1", books.get(0).getGenre());
-//            assertEquals(true, books.get(0).getAvailable());
-//
-//            assertEquals("Book 2", books.get(1).getTitle());
-//            assertEquals("Author 2", books.get(1).getAuthor());
-//            assertEquals("Genre 2", books.get(1).getGenre());
-//            assertEquals(true, books.get(1).getAvailable());
-//        } catch (IOException e) {
-//            fail("Exception should not have been thrown");
-//        }
-//    }
-//}
-//

@@ -118,7 +118,7 @@ public class LibraryApp {
         System.out.println("Member added successfully!");
     }
 
-    //MOFIFIES: this
+    // MOFIFIES: this
     //EFFECTS: removes a memeber from the library system
     private void removeMember() {
         System.out.println("Enter the name of the member to be removed:");
@@ -137,6 +137,7 @@ public class LibraryApp {
         library.displayAvailableBooks();
     }
 
+    //EFFECTS: checkouts the given book for a member if available and if member has a valid membership
     private void checkoutBookForMember() {
         System.out.println("Enter the name of the member:");
         String memberName = scanner.nextLine();
@@ -166,7 +167,8 @@ public class LibraryApp {
     }
 
 
-
+// referred to the application provided
+    //EFFECTS: saves the current state of the library
     private void saveLibrary() {
         try {
             jsonWriter.open();
@@ -177,6 +179,7 @@ public class LibraryApp {
             System.out.println("Unable to write to file: " + JSON_STORE);
         }
     }
+//EFFECTS: gives the previous state of the library
 
     private void loadLibrary() {
         try {

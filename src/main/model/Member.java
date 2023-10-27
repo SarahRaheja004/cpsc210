@@ -46,7 +46,7 @@ public class Member implements Writable {
         this.validity = validity;
     }
 
-
+// referred to the sample application provided
     @Override
     public JSONObject toJson() {
         JSONObject jsonObject = new JSONObject();

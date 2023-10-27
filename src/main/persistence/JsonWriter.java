@@ -1,15 +1,12 @@
 package persistence;
 
-import model.Book;
 import model.Library;
-import model.Member;
-import org.json.JSONArray;
 import org.json.JSONObject;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
-import java.util.List;
 
+//Citation: referred to the JsonWriter class in JsonSerialization demo
 public class JsonWriter {
     private static final int TAB = 4;
     private PrintWriter writer;

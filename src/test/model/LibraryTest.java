@@ -118,12 +118,6 @@ class LibraryTest {
         assertEquals(testMember1, testBookOne.getBorrowedBy());
     }
 
-
-
-
-
-
-
     @Test
     void testAddAndRemoveMember() {
         libraryTest.addMember(testMember1);
@@ -224,14 +218,9 @@ class LibraryTest {
         void testGetMembers() {
         libraryTest.addMember(testMember1);
         libraryTest.addMember(testMember2);
-
-        // Get the list of members using the getMembers methodList<Member> members = libraryTest.getMembers();
-
-
-
-            assertEquals(2, members.size());
-            assertTrue(members.contains(testMember1));
-            assertTrue(members.contains(testMember2));
+        assertEquals(2, members.size());
+        assertTrue(members.contains(testMember1));
+        assertTrue(members.contains(testMember2));
         }
     }
 

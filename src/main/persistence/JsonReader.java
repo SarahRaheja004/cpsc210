@@ -13,12 +13,13 @@ import java.util.List;
 import java.util.stream.Stream;
 
 import org.json.*;
-
+//Citation: referred to JsonReader in JsonSerialization demo
 // represents a class that reads library state from Json data stored in a file
+
 public class JsonReader {
     private String source;
 
-
+    // Represents a reader that reads workroom from JSON data stored in file
     public JsonReader(String source) {
         this.source = source;
 
@@ -43,6 +44,7 @@ public class JsonReader {
         return contentBuilder.toString();
     }
 
+    // EFFECTS: parses Library from JSON object and returns it
     private Library parseLibrary(JSONObject jsonObject) {
 
         Library library = new Library(new ArrayList<>(), new ArrayList<>());
@@ -51,6 +53,8 @@ public class JsonReader {
         return library;
     }
 
+    // MODIFIES: library
+    // EFFECTS: parses books from JSON object and adds them to Library
     private void addBooks(Library library, JSONObject jsonObject) {
         JSONArray jsonArray = jsonObject.getJSONArray("books");
         for (Object json : jsonArray) {
@@ -60,6 +64,8 @@ public class JsonReader {
         }
     }
 
+    // MODIFIES: library
+    // EFFECTS: parses book from JSON object and adds it to library
     private void addBook(Library library, JSONObject jsonObject) {
         String title = jsonObject.getString("title");
         String author = jsonObject.getString("author");
@@ -71,6 +77,8 @@ public class JsonReader {
 
     }
 
+    // MODIFIES: library
+    // EFFECTS: parses members from JSON object and adds it to Library
     private void addMembers(Library library, JSONObject jsonObject) {
         JSONArray jsonArray = jsonObject.getJSONArray("members");
         for (Object json : jsonArray) {
@@ -80,6 +88,8 @@ public class JsonReader {
         }
     }
 
+    // MODIFIES: library
+    // EFFECTS: parses member from JSON object and adds it to library
     private void addMember(Library library, JSONObject jsonObject) {
         String name = jsonObject.getString("name");
         String number = jsonObject.getString("contactNumber");

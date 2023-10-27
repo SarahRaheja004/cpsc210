@@ -72,6 +72,7 @@ public class Book implements Writable {
 
 
     // Implement the toJson method as required by the Writable interface
+    // referred to the sample application provided
     @Override
     public JSONObject toJson() {
         JSONObject jsonObject = new JSONObject();
