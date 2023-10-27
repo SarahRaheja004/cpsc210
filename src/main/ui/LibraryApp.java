@@ -39,6 +39,7 @@ public class LibraryApp {
 
         System.out.println("Goodbye!");
     }
+    //EFFECTS: displays the menu for all the operations in the library management system
 
     private void displayMenu() {
         System.out.println("\nSelect from:");
@@ -54,6 +55,7 @@ public class LibraryApp {
         System.out.println("\tlf -> load library");
     }
 
+    //EFFECTS: gives a list of all commands for executing functions in the system
     private void processCommand(String command) {
         if ("ab".equals(command)) {
             addBook();
@@ -78,6 +80,8 @@ public class LibraryApp {
         }
     }
 
+    //MOFIFIES: this
+    //EFFECTS: adds a given book to the library
     private void addBook() {
         System.out.println("Enter the title of the book:");
         String title = scanner.nextLine();
@@ -89,6 +93,8 @@ public class LibraryApp {
         System.out.println("Book added successfully!");
     }
 
+    //MODIFIES: this
+    //EFFECTS: removes a given book from the library
     private void removeBook() {
         System.out.println("Enter the title of the book to be removed:");
         String title = scanner.nextLine();
@@ -101,6 +107,8 @@ public class LibraryApp {
         }
     }
 
+    //MOFIFIES: this
+    // EFFECTS: adds a given member to the library system
     private void addMember() {
         System.out.println("Enter the name of the member:");
         String name = scanner.nextLine();
@@ -110,6 +118,8 @@ public class LibraryApp {
         System.out.println("Member added successfully!");
     }
 
+    //MOFIFIES: this
+    //EFFECTS: removes a memeber from the library system
     private void removeMember() {
         System.out.println("Enter the name of the member to be removed:");
         String name = scanner.nextLine();

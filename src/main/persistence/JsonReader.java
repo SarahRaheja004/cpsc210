@@ -17,7 +17,7 @@ import org.json.*;
 // represents a class that reads library state from Json data stored in a file
 public class JsonReader {
     private String source;
-    private List<Member> members;
+
 
     public JsonReader(String source) {
         this.source = source;
@@ -64,8 +64,8 @@ public class JsonReader {
         String title = jsonObject.getString("title");
         String author = jsonObject.getString("author");
         String genre = jsonObject.getString("genre");
-        Boolean available = jsonObject.getBoolean("true");
-        //Member borrowedBy = jsonObject.getM
+        Boolean available = Boolean.valueOf(jsonObject.getBoolean("available"));
+        //Member borrowedBy = Member.valueOf()
         Book book = new Book(title, author, genre, available);
         library.addBook(book);
 
@@ -82,8 +82,8 @@ public class JsonReader {
 
     private void addMember(Library library, JSONObject jsonObject) {
         String name = jsonObject.getString("name");
-        String number = jsonObject.getString("number");
-        Boolean validity = jsonObject.getBoolean("true");
+        String number = jsonObject.getString("contactNumber");
+        Boolean validity = Boolean.valueOf(jsonObject.getBoolean("validity"));
         Member member = new Member(name, number, validity);
         library.addMember(member);
 
@@ -91,67 +91,4 @@ public class JsonReader {
 }
 
 
-//    // EFFECTS: parses library from JSON object and returns it
-//    private Library parseLibrary(JSONObject jsonObject) {
-//        List<Book> books = parseBooks(jsonObject.getJSONArray("books"));
-//        List<Member> members = parseMembers(jsonObject.getJSONArray("members"));
-//        return new Library(books, members);
-//    }
-//
-//    private List<Book> parseBooks(JSONArray jsonArray) {
-//        List<Book> books = new ArrayList<>();
-//        for (Object json : jsonArray) {
-//            JSONObject nextBook = (JSONObject) json;
-//            books.add(parseBook(nextBook));
-//        }
-//        return books;
-//    }
-//
-//    private Book parseBook(JSONObject jsonObject) {
-//        String title = jsonObject.getString("title");
-//        String author = jsonObject.getString("author");
-//        String genre = jsonObject.getString("genre");
-//        boolean available = jsonObject.getBoolean("available");
-//
-//        String borrowedByName = jsonObject.optString("borrowedBy", null);
-//
-//        Book book = new Book(title, author, genre, available);
-//        if (borrowedByName != null) {
-//            Member borrower = findMemberByName(borrowedByName);
-//            if (borrower != null) {
-//                book.setBorrowedBy(borrower);
-//            }
-//        }
-//        return book;
-//    }
-//
-//    private List<Member> parseMembers(JSONArray jsonArray) {
-//        List<Member> members = new ArrayList<>();
-//        for (Object json : jsonArray) {
-//            JSONObject nextMember = (JSONObject) json;
-//            members.add(parseMember(nextMember));
-//        }
-//        return members;
-//    }
-//
-//
-//    private Member parseMember(JSONObject jsonObject) {
-//        String name = jsonObject.getString("name");
-//        String contactNumber = jsonObject.getString("contactNumber");
-//        boolean validity = jsonObject.getBoolean("validity");
-//
-//        return new Member(name, contactNumber, validity);
-//    }
-//
-//    private Member findMemberByName(String name) {
-//        for (Member member : members) {
-//            if (member.getName().equalsIgnoreCase(name)) {
-//                return member; // Member with the matching name found
-//            }
-//        }
-//        return null; // Member with the specified name not found
-//    }
-//
-//}
-//
 
