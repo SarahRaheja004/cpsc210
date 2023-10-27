@@ -45,7 +45,7 @@ public class JsonReader {
 
     private Library parseLibrary(JSONObject jsonObject) {
 
-        Library library = new Library(null, null);
+        Library library = new Library(new ArrayList<>(), new ArrayList<>());
         addBooks(library, jsonObject);
         addMembers(library, jsonObject);
         return library;

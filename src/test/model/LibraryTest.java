@@ -220,6 +220,23 @@ class LibraryTest {
 
 
 
-}
+        @Test
+        void testGetMembers() {
+        libraryTest.addMember(testMember1);
+        libraryTest.addMember(testMember2);
+
+        // Get the list of members using the getMembers methodList<Member> members = libraryTest.getMembers();
+
+
+
+            assertEquals(2, members.size());
+            assertTrue(members.contains(testMember1));
+            assertTrue(members.contains(testMember2));
+        }
+    }
+
+
+
+
 
 
