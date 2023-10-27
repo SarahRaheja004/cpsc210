@@ -85,23 +85,11 @@ import static org.junit.jupiter.api.Assertions.fail;
 import model.Member;
 import model.Book;
 import model.Library;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Stream;
 import org.json.*;
 import static org.junit.jupiter.api.Assertions.fail;
 
-public class JsonReaderTest {
-    //private JsonReader reader;
+public class JsonReaderTest extends JsonTest{
 
-    //@BeforeEach
-    //void runBefore() {
-        //reader = new JsonReader("./data/testLibrary.json");
-        //}
 
         @Test
         void testReaderNonExistentFile() {

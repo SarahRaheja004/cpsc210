@@ -13,5 +13,16 @@
             "title": "Book 2"
         }
     ],
-    "members": []
+    "members": [
+        {
+            "name": "Member 1",
+            "contactNumber": "123-456-7890",
+            "validity": true
+        },
+        {
+            "name": "Member 2",
+            "contactNumber": "987-654-3210",
+            "validity": true
+        }
+    ]
 }

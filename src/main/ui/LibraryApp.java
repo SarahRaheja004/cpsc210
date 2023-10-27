@@ -1,15 +1,22 @@
 package ui;
 
 import model.*;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.Scanner;
 import java.util.ArrayList;
 
 public class LibraryApp {
+    private static final String JSON_STORE = "./data/library.json";
     private Library library;
     private Scanner scanner;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
-    public LibraryApp() {
+    public LibraryApp() throws FileNotFoundException {
         library = new Library(new ArrayList<>(), new ArrayList<>());
         scanner = new Scanner(System.in);
         runLibrary();
@@ -43,6 +50,8 @@ public class LibraryApp {
         System.out.println("\tcb -> checkout a book for a member");
         System.out.println("\trt -> return a book from a member");
         System.out.println("\tq  -> quit");
+        System.out.println("\tsf -> save library");
+        System.out.println("\tlf -> load library");
     }
 
     private void processCommand(String command) {
@@ -60,6 +69,10 @@ public class LibraryApp {
             checkoutBookForMember();
         } else if ("rt".equals(command)) {
             returnBookFromMember();
+        } else if ("sf".equals(command)) {
+            saveLibrary();
+        } else if ("lf".equals(command)) {
+            loadLibrary();
         } else {
             System.out.println("Invalid selection");
         }
@@ -142,4 +155,25 @@ public class LibraryApp {
         }
     }
 
+
+
+    private void saveLibrary() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(library);
+            jsonWriter.close();
+            System.out.println("Library saved to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    private void loadLibrary() {
+        try {
+            library = jsonReader.read();
+            System.out.println("Library loaded from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
+    }
 }

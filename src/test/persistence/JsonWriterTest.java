@@ -34,6 +34,7 @@ public class JsonWriterTest {
     @Test
     void testWriterGeneralLibrary() {
         try {
+
             // Add test data to the library
             Book book1 = new Book("Book 1", "Author 1", "Genre 1", true);
             Book book2 = new Book("Book 2", "Author 2", "Genre 2", true);
