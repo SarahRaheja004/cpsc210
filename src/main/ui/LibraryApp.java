@@ -19,6 +19,8 @@ public class LibraryApp {
     public LibraryApp() throws FileNotFoundException {
         library = new Library(new ArrayList<>(), new ArrayList<>());
         scanner = new Scanner(System.in);
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         runLibrary();
     }
 

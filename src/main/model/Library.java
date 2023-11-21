@@ -50,6 +50,7 @@ public class Library implements Writable {
     // MODIFIES : this.books
     // EFFECTS : adds the given book to the list of books
     public void addBook(Book book) {
+
         books.add(book);
     }
 
