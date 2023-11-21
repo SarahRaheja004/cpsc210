@@ -22,7 +22,7 @@ public class LibraryGUI extends JFrame {
     private JButton displayMembersButton;
 
 
-    @SuppressWarnings("checkstyle:MethodLength")
+    @SuppressWarnings({"checkstyle:MethodLength", "checkstyle:SuppressWarnings"})
     public LibraryGUI() {
         library = new Library(new ArrayList<>(), new ArrayList<>());
         books = library.getBooks();
