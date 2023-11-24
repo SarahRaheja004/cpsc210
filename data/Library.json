@@ -1,9 +1,8 @@
 {
-    "books": [{
-        "author": "sara'",
-        "genre": "sara",
-        "available": true,
-        "title": "sara"
-    }],
-    "members": []
+    "books": [],
+    "members": [{
+        "name": "sa",
+        "contactNumber": "66",
+        "validity": true
+    }]
 }
