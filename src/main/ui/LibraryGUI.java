@@ -5,7 +5,6 @@ import model.Library;
 import model.Member;
 import persistence.JsonReader;
 import persistence.JsonWriter;
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -29,6 +28,8 @@ public class LibraryGUI extends JFrame {
     private JButton saveDataButton;
     private JButton loadDataButton;
     private JButton showImageButton;
+    private JButton removeBookButton;
+    private JButton removeMemberButton;
     private static JsonWriter jsonWriter;
     private static JsonReader jsonReader;
 
@@ -38,6 +39,7 @@ public class LibraryGUI extends JFrame {
         configureWindow();
     }
 
+    // EFFECTS: Initializes the Library object, lists of books and members, and JSON reader/writer.
     private void initialize() {
         displaySplashScreen();
         library = new Library(new ArrayList<>(), new ArrayList<>());
@@ -47,6 +49,9 @@ public class LibraryGUI extends JFrame {
         jsonWriter = new JsonWriter("./data/library.json");
     }
 
+
+
+    // EFFECTS:  Sets up various buttons with specified text, color, and associated actions.
     private void setupButtons() {
         addBookButton = createButton("Add Book", Color.GREEN, this::bookDetails);
         displayBooksButton = createButton("Display Available Books", Color.GREEN, this::displayBooks);
@@ -55,6 +60,8 @@ public class LibraryGUI extends JFrame {
         saveDataButton = createButton("Save Data", Color.YELLOW, this::saveData);
         loadDataButton = createButton("Load Data", Color.YELLOW, this::loadData);
         showImageButton = createButton("Show Image", null, this::showImage);
+        removeBookButton = createButton("Remove Book", Color.RED, this::removeBook);
+        removeMemberButton = createButton("Remove Member", Color.RED, this::removeMember);
 
         add(addBookButton);
         add(displayBooksButton);
@@ -63,8 +70,11 @@ public class LibraryGUI extends JFrame {
         add(saveDataButton);
         add(loadDataButton);
         add(showImageButton);
+        add(removeBookButton);
+        add(removeMemberButton);
     }
 
+    // EFFECTS: creates a new Jbutton with the given text,color and action
     private JButton createButton(String text, Color color, Runnable action) {
         JButton button = new JButton(text);
         if (color != null) {
@@ -87,59 +97,9 @@ public class LibraryGUI extends JFrame {
         setResizable(false);
     }
 
-//    public LibraryGUI() {
-//        displaySplashScreen();
-//        library = new Library(new ArrayList<>(), new ArrayList<>());
-//        books = library.getBooks();
-//        members = library.getMembers();
-//
-//        jsonReader = new JsonReader("./data/library.json");
-//        jsonWriter = new JsonWriter("./data/library.json");
-//
-//        setTitle("Library Management System");
-//        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
-//        setLayout(new FlowLayout());
-//        addBookButton = new JButton("Add Book");
-//        addBookButton.setBackground(Color.GREEN);
-//        bookDetails();
-//
-//        displayBooksButton = new JButton("Display Available Books");
-//        displayBooksButton.setBackground(Color.GREEN);
-//        displayBooks();
-//
-//        addMemberButton = new JButton("Add Member");
-//        addMemberButton.setBackground(Color.BLUE);
-//        getMember();
-//
-//        displayMembersButton = new JButton("Display Members");
-//        displayMembersButton.setBackground(Color.BLUE);
-//        displayMember();
-//
-//        saveDataButton = new JButton("Save Data");
-//        saveDataButton.setBackground(Color.YELLOW);
-//        saveData();
-//
-//        loadDataButton = new JButton("Load Data");
-//        loadDataButton.setBackground(Color.YELLOW);
-//        loadData();
-//
-//        showImageButton = new JButton("Show Image");
-//        showImage();
-//
-//        add(addBookButton);
-//        add(displayBooksButton);
-//        add(addMemberButton);
-//        add(displayMembersButton);
-//        add(saveDataButton);
-//        add(loadDataButton);
-//        add(showImageButton);
-//        windowAdapter();
-//        pack();
-//        setLocationRelativeTo(null);
-//        setVisible(true);
-//        setResizable(false);
-//    }
 
+
+    // EFFECTS: displays the image on the button click
     private void showImage() {
         showImageButton.addActionListener(new ActionListener() {
             @Override
@@ -150,6 +110,7 @@ public class LibraryGUI extends JFrame {
         });
     }
 
+    // EFFECTS: displays the members on the button click
     private void displayMember() {
         displayMembersButton.addActionListener(new ActionListener() {
             @Override
@@ -160,6 +121,7 @@ public class LibraryGUI extends JFrame {
         });
     }
 
+    // EFFECTS: displays the list of books on the button click
     private void displayBooks() {
         displayBooksButton.addActionListener(new ActionListener() {
             @Override
@@ -170,6 +132,7 @@ public class LibraryGUI extends JFrame {
         });
     }
 
+    //  EFFECTS: Loads library data from file on button click.
     private void loadData() {
         loadDataButton.addActionListener(new ActionListener() {
             @Override
@@ -179,6 +142,9 @@ public class LibraryGUI extends JFrame {
         });
     }
 
+
+    // MOOFIFIES : library
+    // EFFECTS: saves the added data to the file
     private void saveData() {
         saveDataButton.addActionListener(new ActionListener() {
             @Override
@@ -188,6 +154,8 @@ public class LibraryGUI extends JFrame {
         });
     }
 
+    // MODIFIES: library, books
+    // EFFECTS: adds the given book to book list by prompting for details
     private void bookDetails() {
         addBookButton.addActionListener(new ActionListener() {
             @Override
@@ -205,6 +173,8 @@ public class LibraryGUI extends JFrame {
         });
     }
 
+    // MODIFIES: library, members
+    // EFFECTS: adds the given member to list of members
     private void getMember() {
         addMemberButton.addActionListener(new ActionListener() {
             @Override
@@ -221,6 +191,7 @@ public class LibraryGUI extends JFrame {
         });
     }
 
+    //EFFECTS: Handles the window closing event, prompting for data save.
     private void windowAdapter() {
         addWindowListener(new WindowAdapter() {
             @Override
@@ -239,6 +210,7 @@ public class LibraryGUI extends JFrame {
         });
     }
 
+    //EFFECTS: Shows a splash screen with an image for a short duration.
     private void displaySplashScreen() {
         ImageIcon splashIcon = new ImageIcon("C:\\Users\\prave\\Downloads\\Image.png");
 
@@ -256,6 +228,8 @@ public class LibraryGUI extends JFrame {
         timer.start();
     }
 
+
+    //EFFECTS: displays the books added to the library
     private void displayAvailableBooks() {
         StringBuilder message = new StringBuilder("Available Books:\n");
         for (Book book : books) {
@@ -266,6 +240,7 @@ public class LibraryGUI extends JFrame {
         JOptionPane.showMessageDialog(null, message.toString());
     }
 
+    //EFFECTS: displays the list of members in the library
     private void displayMembers() {
         StringBuilder message = new StringBuilder("Members:\n");
         for (Member member : members) {
@@ -274,6 +249,36 @@ public class LibraryGUI extends JFrame {
         JOptionPane.showMessageDialog(null, message.toString());
     }
 
+    // MODIFIES: boooks, library
+    // EFFECTS: removes the book from the given list of books
+    private void removeBook() {
+        String title = JOptionPane.showInputDialog("Enter the title of the book to remove:");
+        Book bookToRemove = library.searchBook(title);
+
+        if (bookToRemove != null) {
+            library.removeBook(bookToRemove);
+            JOptionPane.showMessageDialog(null, "Book removed successfully!");
+        } else {
+            JOptionPane.showMessageDialog(null, "Book not found!", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    // MOFIFIES: members, library
+    // EFFECTS: removes the member from the list of members
+    private void removeMember() {
+        String name = JOptionPane.showInputDialog("Enter the name of the member to remove:");
+        Member memberToRemove = library.searchMember(name);
+
+        if (memberToRemove != null) {
+            library.removeMember(memberToRemove);
+            JOptionPane.showMessageDialog(null, "Member removed successfully!");
+        } else {
+            JOptionPane.showMessageDialog(null, "Member not found!", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+
+    //EFFECTS: Saves library data to file during window closing.
     private void saveLibraryData() {
         try {
             jsonWriter.open();
@@ -291,6 +296,7 @@ public class LibraryGUI extends JFrame {
         }
     }
 
+    // EFFECTS:  Saves library data from file during window closing.
     private void loadLibraryData() {
         try {
             library = jsonReader.read();
@@ -306,6 +312,9 @@ public class LibraryGUI extends JFrame {
 
 
 
+
+
+    // EFFECTS: Handles the window closing event, prompting for data save.
     @Override
     protected void processWindowEvent(WindowEvent e) {
         if (e.getID() == WindowEvent.WINDOW_CLOSING) {

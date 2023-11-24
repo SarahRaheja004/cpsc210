@@ -31,7 +31,8 @@ current library state(addition or removal of new books and members)
 - You can generate the first required action related to the user story "adding multiple Xs to a Y" by clicking 
   "Add Book" to add book to list of books and "Add Member" to add member to list of members.
 - You can generate the second required action related to the user story "adding multiple Xs to a Y" by clicking 
- "Display Available Books" and "Display Members" to view the added books and members respectively.
-- You can locate my visual component by seeinf the splash image of the book when the application starts.
+ "Display Available Books" and "Display Members" to view the added books and members respectively. You can also
+ remove a book and member by clicking on "Remove Book" and "Remove Member" respectively.
+- You can locate my visual component by seeing the splash image in the background when the application starts.
 - You can save the state of my application by clicking "Save Data"
 - You can reload the state of my application by clicking "Load Data"

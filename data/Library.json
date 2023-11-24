@@ -1,8 +1,9 @@
 {
-    "books": [],
-    "members": [{
-        "name": "sa",
-        "contactNumber": "66",
-        "validity": true
-    }]
+    "books": [{
+        "author": "hh",
+        "genre": "jj",
+        "available": true,
+        "title": "dd"
+    }],
+    "members": []
 }
