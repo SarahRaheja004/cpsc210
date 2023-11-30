@@ -16,7 +16,7 @@ import org.json.*;
 //Citation: referred to JsonReader in JsonSerialization demo
 // represents a class that reads library state from Json data stored in a file
 
-public class JsonReader {
+public class JsonReader  {
     private String source;
 
     // Represents a reader that reads workroom from JSON data stored in file

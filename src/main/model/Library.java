@@ -1,10 +1,16 @@
 package model;
 
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 import persistence.Writable;
+//import model.
+import model.Event;
+import model.EventLog;
+
 
 import java.util.List;
+
 
 public class Library implements Writable {
 
@@ -52,6 +58,9 @@ public class Library implements Writable {
     public void addBook(Book book) {
 
         books.add(book);
+        // Log the event
+//        Event event = new Event("Book added: " + book.getTitle());
+//        EventLog.getInstance().logEvent(event);
     }
 
 
