@@ -4,9 +4,7 @@ package model;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import persistence.Writable;
-//import model.
-import model.Event;
-import model.EventLog;
+
 
 
 import java.util.List;
@@ -14,10 +12,10 @@ import java.util.List;
 
 public class Library implements Writable {
 
-    Book book;
+
     private List<Book> books;
     private List<Member> members;
-    //private EventLog eventLog;
+
 
     // EFFECTS: creates a library with a list of books and a
     //          list of books
@@ -52,8 +50,7 @@ public class Library implements Writable {
             }
         }
 
-        Event event = new Event("Books displayed: " + book.getTitle());
-        EventLog.getInstance().logEvent(event);
+
 
 
 
@@ -108,8 +105,7 @@ public class Library implements Writable {
             }
         }
 
-        Event event = new Event("Books borrowed: " + book.getTitle());
-        EventLog.getInstance().logEvent(event);
+
 
     }
 
