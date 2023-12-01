@@ -4,6 +4,7 @@ import java.util.Calendar;
 import java.util.Date;
 
 public class Event {
+    // citation : taken from AlarmSystem example provided
     private static final int HASH_CONSTANT = 13;
     private Date dateLogged;
     private String description;

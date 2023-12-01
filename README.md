@@ -36,3 +36,25 @@ current library state(addition or removal of new books and members)
 - You can locate my visual component by seeing the splash image in the background when the application starts.
 - You can save the state of my application by clicking "Save Data"
 - You can reload the state of my application by clicking "Load Data"
+
+"Phase 4: Task 2"
+
+Thu Nov 30 20:09:32 PST 2023: Book added: hhh
+
+Thu Nov 30 20:09:32 PST 2023: Member added: Dish
+
+Thu Nov 30 20:09:49 PST 2023: Member added: asasa
+
+Thu Nov 30 20:10:19 PST 2023: Book added: Book1
+
+
+"Phase 4: Task 3"
+
+While looking at my UML diagram, I see that library class has a list of books and a list of members which violates the single responsibility principle. This is due to the fact that it is responsible for managing the internal state of the library and interacting with external members as well. 
+
+A possible way of refactoring would include making a 'BookManager' and 'MemberManager' class which will handle the operations related to books and members respectively.
+
+This would improve the overall structure of the design and make it easier for debugging and scaling.
+
+
+

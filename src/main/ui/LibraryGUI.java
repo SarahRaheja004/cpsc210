@@ -1,6 +1,8 @@
 package ui;
 
 import model.Book;
+import model.EventLog;
+import model.Event;
 import model.Library;
 import model.Member;
 import persistence.JsonReader;
@@ -30,6 +32,7 @@ public class LibraryGUI extends JFrame {
     private JButton showImageButton;
     private JButton removeBookButton;
     private JButton removeMemberButton;
+    //private JButton viewLogsButton;
     private static JsonWriter jsonWriter;
     private static JsonReader jsonReader;
 
@@ -37,6 +40,8 @@ public class LibraryGUI extends JFrame {
         initialize();
         setupButtons();
         configureWindow();
+
+
     }
 
     // EFFECTS: Initializes the Library object, lists of books and members, and JSON reader/writer.
@@ -62,6 +67,7 @@ public class LibraryGUI extends JFrame {
         showImageButton = createButton("Show Image", null, this::showImage);
         removeBookButton = createButton("Remove Book", Color.RED, this::removeBook);
         removeMemberButton = createButton("Remove Member", Color.RED, this::removeMember);
+        //viewLogsButton = createButton("View Logs", Color.GRAY, this::viewLogs);
 
         add(addBookButton);
         add(displayBooksButton);
@@ -72,9 +78,10 @@ public class LibraryGUI extends JFrame {
         add(showImageButton);
         add(removeBookButton);
         add(removeMemberButton);
+        //add(viewLogsButton);
     }
 
-    // EFFECTS: creates a new Jbutton with the given text,color and action
+    // EFFECTS: creates a new JButton with the given text,color and action
     private JButton createButton(String text, Color color, Runnable action) {
         JButton button = new JButton(text);
         if (color != null) {
@@ -143,7 +150,7 @@ public class LibraryGUI extends JFrame {
     }
 
 
-    // MOOFIFIES : library
+    // MODIFIES : library
     // EFFECTS: saves the added data to the file
     private void saveData() {
         saveDataButton.addActionListener(new ActionListener() {
@@ -249,7 +256,7 @@ public class LibraryGUI extends JFrame {
         JOptionPane.showMessageDialog(null, message.toString());
     }
 
-    // MODIFIES: boooks, library
+    // MODIFIES: books, library
     // EFFECTS: removes the book from the given list of books
     private void removeBook() {
         String title = JOptionPane.showInputDialog("Enter the title of the book to remove:");
@@ -263,7 +270,7 @@ public class LibraryGUI extends JFrame {
         }
     }
 
-    // MOFIFIES: members, library
+    // MODIFIES: members, library
     // EFFECTS: removes the member from the list of members
     private void removeMember() {
         String name = JOptionPane.showInputDialog("Enter the name of the member to remove:");
@@ -332,14 +339,42 @@ public class LibraryGUI extends JFrame {
         super.processWindowEvent(e);
     }
 
+
+
+
     public static void main(String[] args) {
         SwingUtilities.invokeLater(new Runnable() {
             @Override
             public void run() {
+
                 new LibraryGUI();
+                Runtime.getRuntime().addShutdownHook(new Thread(() -> printLoggedEvents()));
             }
         });
+
+
     }
+
+
+    private static void printLoggedEvents() {
+        EventLog eventLog = EventLog.getInstance();
+        StringBuilder logMessage = new StringBuilder("Logged Events\n");
+        for (Event event : eventLog) {
+            logMessage.append(event.getDate()).append(": ").append(event.getDescription()).append("\n");
+        }
+        System.out.println(logMessage.toString());
+    }
+
+
+
+
+
+
+
+
+
+
+
 }
 
 

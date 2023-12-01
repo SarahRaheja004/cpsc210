@@ -17,12 +17,14 @@ public class Library implements Writable {
     Book book;
     private List<Book> books;
     private List<Member> members;
+    //private EventLog eventLog;
 
     // EFFECTS: creates a library with a list of books and a
     //          list of books
     public Library(List<Book> books, List<Member> members) {
         this.books = books;
         this.members = members;
+        //eventLog = EventLog.getInstance();
     }
 
 
@@ -50,6 +52,11 @@ public class Library implements Writable {
             }
         }
 
+        Event event = new Event("Books displayed: " + book.getTitle());
+        EventLog.getInstance().logEvent(event);
+
+
+
     }
 
 
@@ -58,9 +65,9 @@ public class Library implements Writable {
     public void addBook(Book book) {
 
         books.add(book);
-        // Log the event
-//        Event event = new Event("Book added: " + book.getTitle());
-//        EventLog.getInstance().logEvent(event);
+        //Log the event
+        Event event = new Event("Book added: " + book.getTitle());
+        EventLog.getInstance().logEvent(event);
     }
 
 
@@ -68,6 +75,9 @@ public class Library implements Writable {
     // EFFECTS: removes the book from the list of books
     public void removeBook(Book book) {
         books.remove(book);
+
+        Event event = new Event("Book removed: " + book.getTitle());
+        EventLog.getInstance().logEvent(event);
     }
 
 
@@ -75,12 +85,17 @@ public class Library implements Writable {
     // EFFECTS: adds the given member to the list of members
     public void addMember(Member member) {
         members.add(member);
+        Event event = new Event("Member added: " + member.getName());
+        EventLog.getInstance().logEvent(event);
     }
 
     // MODIFIES: this.members
     // EFFECTS: removes the given member from the list of members
     public void removeMember(Member member) {
         members.remove(member);
+
+        Event event = new Event("Member removed: " + member.getName());
+        EventLog.getInstance().logEvent(event);
     }
 
 
@@ -92,6 +107,9 @@ public class Library implements Writable {
                 System.out.println(book.getTitle());
             }
         }
+
+        Event event = new Event("Books borrowed: " + book.getTitle());
+        EventLog.getInstance().logEvent(event);
 
     }
 

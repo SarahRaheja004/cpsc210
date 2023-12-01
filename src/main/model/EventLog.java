@@ -12,6 +12,7 @@ import java.util.Iterator;
  */
 
 public class EventLog implements Iterable<Event> {
+    // citation: taken from the AlarmSystem example provided
     /** the only EventLog in the system (Singleton Design Pattern) */
     private static EventLog theLog;
     private Collection<Event> events;
